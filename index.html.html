@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Урок 17 — Cine este azi la birou?</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #2D4A6B;
+    --navy-light: #3A5F82;
+    --accent: #E8845A;
+    --accent-light: #FAE8DE;
+    --bg: #FDF8F3;
+    --white: #FFFFFF;
+    --text: #2C3E50;
+    --muted: #7F8C8D;
+    --green: #27AE60;
+    --green-light: #EAF7EF;
+    --red-light: #FDECEA;
+    --red: #E74C3C;
+    --border: #DDE3E9;
+    --shadow: 0 4px 20px rgba(45,74,107,0.10);
+    --shadow-sm: 0 2px 8px rgba(45,74,107,0.08);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* ─── HEADER ─── */
+  header {
+    background: var(--navy);
+    padding: 0.75rem 2rem;
+    position: relative;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.15);
+    
+
+  /* ─── PROGRESS ─── */
+  .progress-bar {
+    height: 3px;
+    background: rgba(255,255,255,0.15);
+    margin-top: 1rem;
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: var(--accent);
+    border-radius: 2px;
+    transition: width 0.5s ease;
+    width: 0%;
+  }
+
+  /* ─── LAYOUT ─── */
+  main {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem 4rem;
+  }
+
+  /* ─── SECTION BLOCKS ─── */
+  .section {
+    background: var(--white);
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+    margin-bottom: 2rem;
+    overflow: hidden;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeUp 0.5s ease forwards;
+  }
+  .section:nth-child(1) { animation-delay: 0.05s; }
+  .section:nth-child(2) { animation-delay: 0.1s; }
+  .section:nth-child(3) { animation-delay: 0.15s; }
+  .section:nth-child(4) { animation-delay: 0.2s; }
+  .section:nth-child(5) { animation-delay: 0.25s; }
+  .section:nth-child(6) { animation-delay: 0.3s; }
+
+  @keyframes fadeUp {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .section-header {
+    background: var(--navy);
+    padding: 1rem 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .section-header h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.1rem;
+    color: var(--white);
+    font-weight: 400;
+  }
+  .section-header .badge {
+    background: var(--accent);
+    color: white;
+    font-size: 0.7rem;
+    font-weight: 600;
+    padding: 0.2rem 0.55rem;
+    border-radius: 20px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+  .section-body { padding: 1.5rem; }
+
+  /* ─── REVIEW CARDS ─── */
+  .review-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+  }
+  .flip-card {
+    height: 72px;
+    cursor: pointer;
+    perspective: 800px;
+  }
+  .flip-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    transition: transform 0.45s ease;
+  }
+  .flip-card.flipped .flip-inner { transform: rotateY(180deg); }
+  .flip-front, .flip-back {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.95rem;
+    font-weight: 500;
+    padding: 0.75rem;
+    text-align: center;
+  }
+  .flip-front {
+    background: var(--bg);
+    border: 1.5px solid var(--border);
+    color: var(--navy);
+  }
+  .flip-back {
+    background: var(--accent-light);
+    border: 1.5px solid var(--accent);
+    color: var(--accent);
+    transform: rotateY(180deg);
+    font-style: italic;
+  }
+  .review-hint {
+    font-size: 0.78rem;
+    color: var(--muted);
+    text-align: center;
+    margin-top: 0.75rem;
+  }
+
+  /* ─── VOCAB TABLE ─── */
+  .vocab-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1.4fr;
+    gap: 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .vocab-row:last-child { border-bottom: none; }
+  .vocab-row:nth-child(even) { background: #F8FAFB; }
+  .vocab-cell {
+    padding: 0.75rem 1rem;
+    font-size: 0.9rem;
+    border-right: 1px solid var(--border);
+  }
+  .vocab-cell:last-child { border-right: none; }
+  .vocab-cell.ro { font-weight: 600; color: var(--navy); }
+  .vocab-cell.ru { color: var(--muted); font-style: italic; }
+  .vocab-cell.ex { color: var(--accent); font-size: 0.82rem; }
+  .vocab-header {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1.4fr;
+    background: var(--navy);
+    border-radius: 8px 8px 0 0;
+    overflow: hidden;
+    margin: -1.5rem -1.5rem 0;
+  }
+  .vocab-header span {
+    padding: 0.5rem 1rem;
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: #AABFD0;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    border-right: 1px solid rgba(255,255,255,0.1);
+  }
+  .vocab-header span:last-child { border-right: none; }
+
+  /* ─── DIALOGUE ─── */
+  .dialogue { display: flex; flex-direction: column; gap: 0.5rem; }
+  .dialogue-line {
+    display: flex;
+    gap: 0.75rem;
+    align-items: flex-start;
+  }
+  .dialogue-line.olena { flex-direction: row-reverse; }
+  .speaker-name {
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding-top: 0.35rem;
+    min-width: 42px;
+    text-align: center;
+    color: var(--muted);
+  }
+  .bubble {
+    max-width: 75%;
+    padding: 0.7rem 1rem;
+    border-radius: 12px;
+    font-size: 0.92rem;
+    line-height: 1.45;
+  }
+  .dialogue-line:not(.olena) .bubble {
+    background: #EAF4FB;
+    color: var(--navy);
+    border-top-left-radius: 4px;
+  }
+  .dialogue-line.olena .bubble {
+    background: var(--accent-light);
+    color: #6E2C00;
+    border-top-right-radius: 4px;
+    text-align: right;
+  }
+  .bubble .note {
+    display: block;
+    font-size: 0.78rem;
+    color: var(--muted);
+    margin-top: 0.2rem;
+    font-style: italic;
+  }
+
+  /* ─── POST CARD ─── */
+  .post-card {
+    border: 1.5px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+  }
+  .post-header {
+    background: var(--navy);
+    padding: 0.75rem 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .post-avatar {
+    width: 32px; height: 32px;
+    background: var(--accent);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.85rem; color: white; font-weight: 600;
+  }
+  .post-handle {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: white;
+  }
+  .post-body {
+    padding: 1.1rem 1.2rem;
+    background: white;
+    line-height: 2.2;
+    font-size: 0.95rem;
+  }
+  .post-tags {
+    color: var(--muted);
+    font-size: 0.8rem;
+    margin-top: 0.5rem;
+  }
+
+  /* ─── FILL IN BLANK ─── */
+  .blank-input {
+    display: inline-block;
+    border: none;
+    border-bottom: 2px solid var(--accent);
+    background: var(--accent-light);
+    padding: 0.1rem 0.5rem;
+    border-radius: 4px 4px 0 0;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.92rem;
+    color: var(--navy);
+    font-weight: 600;
+    width: 120px;
+    text-align: center;
+    outline: none;
+    transition: all 0.2s;
+  }
+  .blank-input:focus {
+    background: #FFF0E8;
+    border-bottom-color: var(--navy);
+  }
+  .blank-input.correct {
+    background: var(--green-light);
+    border-bottom-color: var(--green);
+    color: var(--green);
+  }
+  .blank-input.wrong {
+    background: var(--red-light);
+    border-bottom-color: var(--red);
+    color: var(--red);
+  }
+
+  /* ─── QUESTIONS ─── */
+  .question-item {
+    border-left: 3px solid var(--accent);
+    padding: 0.9rem 1rem;
+    margin-bottom: 0.75rem;
+    background: var(--bg);
+    border-radius: 0 8px 8px 0;
+  }
+  .question-item p {
+    font-weight: 600;
+    color: var(--navy);
+    margin-bottom: 0.5rem;
+    font-size: 0.95rem;
+  }
+  .question-input {
+    width: 100%;
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    padding: 0.55rem 0.85rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    color: var(--text);
+    background: white;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .question-input:focus { border-color: var(--accent); }
+  .question-input.correct { border-color: var(--green); background: var(--green-light); }
+  .question-input.wrong { border-color: var(--red); background: var(--red-light); }
+
+  /* ─── MATCHING ─── */
+  .match-container {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 0.5rem;
+    align-items: center;
+  }
+  .match-left, .match-right {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  .match-item {
+    padding: 0.65rem 1rem;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    user-select: none;
+    border: 2px solid transparent;
+  }
+  .match-left .match-item {
+    background: #EAF4FB;
+    color: var(--navy);
+    border-color: #C8DFF0;
+  }
+  .match-right .match-item {
+    background: var(--bg);
+    color: var(--text);
+    border-color: var(--border);
+  }
+  .match-item.selected {
+    border-color: var(--accent);
+    background: var(--accent-light);
+    transform: scale(1.02);
+  }
+  .match-item.matched {
+    border-color: var(--green);
+    background: var(--green-light);
+    color: var(--green);
+    cursor: default;
+  }
+  .match-item.wrong-flash {
+    border-color: var(--red);
+    background: var(--red-light);
+    animation: shake 0.4s ease;
+  }
+  .match-dots {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    align-items: center;
+  }
+  .match-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--border);
+  }
+  @keyframes shake {
+    0%,100% { transform: translateX(0); }
+    25% { transform: translateX(-6px); }
+    75% { transform: translateX(6px); }
+  }
+
+  /* ─── BUTTONS ─── */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.6rem 1.4rem;
+    border: none;
+    border-radius: 8px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .btn-primary {
+    background: var(--accent);
+    color: white;
+  }
+  .btn-primary:hover { background: #D4744A; transform: translateY(-1px); }
+  .btn-secondary {
+    background: var(--navy);
+    color: white;
+  }
+  .btn-secondary:hover { background: var(--navy-light); }
+  .btn-ghost {
+    background: transparent;
+    color: var(--muted);
+    border: 1.5px solid var(--border);
+  }
+  .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+  .btn-row {
+    display: flex;
+    gap: 0.75rem;
+    margin-top: 1.25rem;
+    flex-wrap: wrap;
+  }
+
+  /* ─── FEEDBACK ─── */
+  .feedback {
+    margin-top: 1rem;
+    padding: 0.75rem 1rem;
+    border-radius: 8px;
+    font-size: 0.88rem;
+    font-weight: 500;
+    display: none;
+  }
+  .feedback.show { display: block; }
+  .feedback.ok { background: var(--green-light); color: #1A5C2A; }
+  .feedback.err { background: var(--red-light); color: #922B21; }
+
+  /* ─── SCORE ─── */
+  .score-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    background: var(--accent-light);
+    color: var(--accent);
+    border-radius: 20px;
+    padding: 0.25rem 0.75rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    margin-left: auto;
+  }
+
+  /* ─── FINAL ─── */
+  .final-card {
+    background: var(--navy);
+    border-radius: 16px;
+    padding: 2rem;
+    color: white;
+    text-align: center;
+    margin-top: 2rem;
+  }
+  .final-card h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.6rem;
+    margin-bottom: 0.5rem;
+  }
+  .final-card p { color: #AABFD0; font-size: 0.9rem; margin-bottom: 1.5rem; }
+  .phrase-lines { display: flex; flex-direction: column; gap: 0.75rem; }
+  .phrase-line {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 8px;
+    padding: 0.7rem 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.9rem;
+    color: #AABFD0;
+  }
+  .phrase-line span { font-weight: 700; color: var(--accent); font-size: 1rem; }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 600px) {
+    .review-grid { grid-template-columns: 1fr; }
+    .vocab-row, .vocab-header { grid-template-columns: 1fr 1fr; }
+    .vocab-cell.ex, .vocab-header span:last-child { display: none; }
+    .match-container { grid-template-columns: 1fr; }
+    .match-dots { display: none; }
+  }
+
+  /* ─── SECTION DIVIDER ─── */
+  .divider {
+    height: 1px;
+    background: var(--border);
+    margin: 1.25rem 0;
+  }
+
+  /* ─── INSTRUCTION BOX ─── */
+  .instr {
+    background: var(--accent-light);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 8px 8px 0;
+    padding: 0.65rem 1rem;
+    font-size: 0.85rem;
+    color: #7A3A1E;
+    margin-bottom: 1.25rem;
+  }
+
+  .correct-answer {
+    font-size: 0.78rem;
+    color: var(--green);
+    margin-top: 0.25rem;
+    display: none;
+  }
+  .correct-answer.show { display: block; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Cine este azi la birou? 🏢</h1>
+  <p>Урок 17 — Как дела у команды?</p>
+  <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+</header>
+
+<main>
+
+<!-- ══════════════════════════════════════════════════════ -->
+<!-- 1. ПОВТОРЕНИЕ -->
+<!-- ══════════════════════════════════════════════════════ -->
+<div class="section">
+  <div class="section-header">
+    <h2>Ты уже знаешь!</h2>
+    <span class="badge">Повторение</span>
+  </div>
+  <div class="section-body">
+    <div class="instr">💬 Нажми на карточку — увидишь перевод</div>
+    <div class="review-grid" id="reviewGrid"></div>
+    <p class="review-hint">👆 Нажми на каждую карточку</p>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════ -->
+<!-- 2. НОВЫЕ СЛОВА -->
+<!-- ══════════════════════════════════════════════════════ -->
+<div class="section">
+  <div class="section-header">
+    <h2>Cuvinte noi — Новые слова</h2>
+    <span class="badge">8 слов</span>
+  </div>
+  <div class="section-body" style="padding:0">
+    <div class="vocab-header">
+      <span>Румынский</span>
+      <span>Перевод</span>
+      <span>Во фразе</span>
+    </div>
+    <div id="vocabTable"></div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════ -->
+<!-- 3. ДИАЛОГ -->
+<!-- ══════════════════════════════════════════════════════ -->
+<div class="section">
+  <div class="section-header">
+    <h2>Luni dimineața — Понедельник утром</h2>
+    <span class="badge">Диалог</span>
+  </div>
+  <div class="section-body">
+    <div class="instr">💬 Читай вслух — сначала за Ana, потом за Olena</div>
+    <div class="dialogue" id="dialogue"></div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════ -->
+<!-- 4. ПОСТ С ПРОПУСКАМИ -->
+<!-- ══════════════════════════════════════════════════════ -->
+<div class="section">
+  <div class="section-header">
+    <h2>Post în rețele — Пост в соцсети</h2>
+    <span class="badge">Вставь слова</span>
+  </div>
+  <div class="section-body">
+    <div class="instr">💬 Вставь пропущенные слова из шпаргалки</div>
+    <div class="post-card">
+      <div class="post-header">
+        <div class="post-avatar">B</div>
+        <span class="post-handle">@birou.ro</span>
+      </div>
+      <div class="post-body" id="postBody"></div>
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-primary" onclick="checkPost()">Проверить ✓</button>
+      <button class="btn btn-ghost" onclick="resetPost()">Сначала ↺</button>
+    </div>
+    <div class="feedback" id="postFeedback"></div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════ -->
+<!-- 5. ВОПРОСЫ ПО ТЕКСТУ -->
+<!-- ══════════════════════════════════════════════════════ -->
+<div class="section">
+  <div class="section-header">
+    <h2>Întrebări — Вопросы по тексту</h2>
+    <span class="badge">Пиши ответ</span>
+  </div>
+  <div class="section-body">
+    <div class="instr">💬 Отвечай полной фразой по-румынски</div>
+    <div id="questions"></div>
+    <div class="btn-row">
+      <button class="btn btn-primary" onclick="checkQuestions()">Проверить ✓</button>
+      <button class="btn btn-ghost" onclick="resetQuestions()">Сначала ↺</button>
+    </div>
+    <div class="feedback" id="qFeedback"></div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════ -->
+<!-- 6. ЗАКРЕПЛЕНИЕ: ВСТАВЬ СЛОВО -->
+<!-- ══════════════════════════════════════════════════════ -->
+<div class="section">
+  <div class="section-header">
+    <h2>Completează! — Вставь слово!</h2>
+    <span class="badge">Закрепление</span>
+  </div>
+  <div class="section-body">
+    <div class="instr">💬 Вставь пропущенное слово. Подсказка справа — перевод</div>
+    <div id="fillBlanks"></div>
+    <div class="btn-row">
+      <button class="btn btn-primary" onclick="checkFill()">Проверить ✓</button>
+      <button class="btn btn-ghost" onclick="resetFill()">Сначала ↺</button>
+    </div>
+    <div class="feedback" id="fillFeedback"></div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════ -->
+<!-- 7. ЗАКРЕПЛЕНИЕ: СОЕДИНИ -->
+<!-- ══════════════════════════════════════════════════════ -->
+<div class="section">
+  <div class="section-header">
+    <h2>Unește! — Соедини фразу!</h2>
+    <span class="badge">Закрепление</span>
+  </div>
+  <div class="section-body">
+    <div class="instr">💬 Нажми на начало фразы, потом на правильное окончание</div>
+    <div class="match-container">
+      <div class="match-left" id="matchLeft"></div>
+      <div class="match-dots" id="matchDots"></div>
+      <div class="match-right" id="matchRight"></div>
+    </div>
+    <div class="feedback" id="matchFeedback"></div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════ -->
+<!-- 8. ФИНАЛ -->
+<!-- ══════════════════════════════════════════════════════ -->
+<div class="final-card">
+  <h2>Ia cu tine! 🎒</h2>
+  <p>Выбери 3 фразы, которые скажешь коллеге на этой неделе:</p>
+  <div class="phrase-lines">
+    <div class="phrase-line"><span>1.</span> <input style="background:transparent;border:none;border-bottom:1px solid rgba(255,255,255,0.3);color:white;font-family:'DM Sans',sans-serif;font-size:0.9rem;flex:1;outline:none;padding:0.1rem 0.3rem;" placeholder="напиши фразу..."></div>
+    <div class="phrase-line"><span>2.</span> <input style="background:transparent;border:none;border-bottom:1px solid rgba(255,255,255,0.3);color:white;font-family:'DM Sans',sans-serif;font-size:0.9rem;flex:1;outline:none;padding:0.1rem 0.3rem;" placeholder="напиши фразу..."></div>
+    <div class="phrase-line"><span>3.</span> <input style="background:transparent;border:none;border-bottom:1px solid rgba(255,255,255,0.3);color:white;font-family:'DM Sans',sans-serif;font-size:0.9rem;flex:1;outline:none;padding:0.1rem 0.3rem;" placeholder="напиши фразу..."></div>
+  </div>
+</div>
+
+</main>
+
+<script>
+// ─── DATA ─────────────────────────────────────────────────────────────────
+
+const reviewPhrases = [
+  { ro: "Ce faci azi?", ru: "Что делаешь сегодня?" },
+  { ro: "Ce faci în weekend?", ru: "Что делаешь на выходных?" },
+  { ro: "Am o ședință la ora...", ru: "У меня собрание в..." },
+  { ro: "Lucrez de acasă.", ru: "Работаю из дома." },
+  { ro: "Nu știu încă.", ru: "Ещё не знаю." },
+  { ro: "Serios?", ru: "Серьёзно?" },
+  { ro: "Chiar așa?", ru: "Правда?" },
+  { ro: "Merg la prânz.", ru: "Иду на обед." },
+];
+
+const vocabData = [
+  { ro: "Ea / El", ru: "Она / Он", ex: "Ea lucrează.  El este la birou." },
+  { ro: "lucrează", ru: "работает", ex: "Eu lucrez → Ea lucrează" },
+  { ro: "Este în concediu", ru: "В отпуске", ex: "Ana este în concediu azi." },
+  { ro: "A plecat", ru: "Ушёл / ушла", ex: "El a plecat devreme." },
+  { ro: "Vine mâine", ru: "Придёт завтра", ex: "Ea vine mâine la birou." },
+  { ro: "Are o problemă", ru: "У него/неё проблема", ex: "Am → Are o problemă." },
+  { ro: "Nu știe", ru: "Не знает", ex: "Nu știu → El nu știe." },
+  { ro: "Lipsește azi", ru: "Отсутствует сегодня", ex: "Ana lipsește azi." },
+];
+
+const dialogueData = [
+  { who: "Ana", text: "Bună ziua! Unde este Dan azi?", olena: false },
+  { who: "Olena", text: "A plecat devreme. Are o problemă acasă.", olena: true },
+  { who: "Ana", text: "Serios? Și Maria?", olena: false },
+  { who: "Olena", text: "Este în concediu săptămâna asta.", olena: true },
+  { who: "Ana", text: "Chiar așa! Și Mihai?", olena: false },
+  { who: "Olena", text: "Lucrează de acasă. Vine mâine la birou.", olena: true },
+  { who: "Ana", text: "Super. Noi două suntem azi! 😄", note: "(Нас сегодня только двое!)", olena: false },
+];
+
+const postBlanks = [
+  { type: "text", content: "Astăzi eu sunt în birou." },
+  { type: "blank", before: "Ana este în ", answer: "concediu", hint: "(отпуск)", after: " 🌴" },
+  { type: "blank", before: "Dan a ", answer: "plecat", hint: "(ушёл)", after: " devreme." },
+  { type: "blank", before: "Mihai ", answer: "lucrează", hint: "(работает)", after: " de acasă 💻" },
+  { type: "text", content: "Eu sunt singură la birou!  (Я одна в офисе!)" },
+  { type: "blank", before: "Dar mâine ", answer: "vine", hint: "(придёт)", after: " toată echipa. 🙌" },
+  { type: "text", content: "Ce faci tu azi? 👇" },
+  { type: "tags", content: "#echipa  #birou  #luni" },
+];
+
+const questionsData = [
+  { q: "Cine este în concediu?", keywords: ["ana", "concediu"] },
+  { q: "Cine lucrează de acasă?", keywords: ["mihai", "acasă", "acasa"] },
+  { q: "Cine a plecat devreme?", keywords: ["dan", "plecat"] },
+  { q: "Când vine echipa?", keywords: ["mâine", "maine"] },
+];
+
+const fillData = [
+  { before: "Ana este în", answer: "concediu", after: "azi.", hint: "(в отпуске)" },
+  { before: "El a", answer: "plecat", after: "devreme.", hint: "(ушёл)" },
+  { before: "Mihai", answer: "lucrează", after: "de acasă.", hint: "(работает)" },
+  { before: "Ea", answer: "vine", after: "mâine la birou.", hint: "(придёт)" },
+  { before: "Dan", answer: "lipsește", after: "azi.", hint: "(отсутствует)" },
+  { before: "Maria are o", answer: "problemă", after: ".", hint: "(проблема)" },
+];
+
+const matchPairs = [
+  { left: "Ea lucrează", right: "de acasă." },
+  { left: "Dan a plecat", right: "devreme." },
+  { left: "Ana este în", right: "concediu." },
+  { left: "El vine", right: "mâine." },
+  { left: "Maria are", right: "o problemă." },
+  { left: "Mihai lipsește", right: "azi." },
+];
+
+// ─── BUILD UI ─────────────────────────────────────────────────────────────
+
+// Review cards
+const reviewGrid = document.getElementById('reviewGrid');
+reviewPhrases.forEach(p => {
+  const card = document.createElement('div');
+  card.className = 'flip-card';
+  card.innerHTML = `<div class="flip-inner">
+    <div class="flip-front">${p.ro}</div>
+    <div class="flip-back">${p.ru}</div>
+  </div>`;
+  card.addEventListener('click', () => {
+    card.classList.toggle('flipped');
+    updateProgress();
+  });
+  reviewGrid.appendChild(card);
+});
+
+// Vocab table
+const vocabTable = document.getElementById('vocabTable');
+vocabData.forEach(v => {
+  const row = document.createElement('div');
+  row.className = 'vocab-row';
+  row.innerHTML = `<div class="vocab-cell ro">${v.ro}</div>
+    <div class="vocab-cell ru">${v.ru}</div>
+    <div class="vocab-cell ex">${v.ex}</div>`;
+  vocabTable.appendChild(row);
+});
+
+// Dialogue
+const dialogueEl = document.getElementById('dialogue');
+dialogueData.forEach(d => {
+  const line = document.createElement('div');
+  line.className = `dialogue-line${d.olena ? ' olena' : ''}`;
+  line.innerHTML = `
+    <div class="speaker-name">${d.who}</div>
+    <div class="bubble">${d.text}${d.note ? `<span class="note">${d.note}</span>` : ''}</div>`;
+  dialogueEl.appendChild(line);
+});
+
+// Post with blanks
+const postBody = document.getElementById('postBody');
+postBlanks.forEach((item, i) => {
+  if (item.type === 'text') {
+    const p = document.createElement('div');
+    p.textContent = item.content;
+    postBody.appendChild(p);
+  } else if (item.type === 'tags') {
+    const p = document.createElement('div');
+    p.className = 'post-tags';
+    p.textContent = item.content;
+    postBody.appendChild(p);
+  } else {
+    const wrap = document.createElement('div');
+    wrap.innerHTML = `${item.before}<input class="blank-input" id="post_${i}" data-answer="${item.answer}" placeholder="..."><span style="color:var(--muted);font-size:0.8rem;font-style:italic;margin-left:4px">${item.hint}</span>${item.after}`;
+    postBody.appendChild(wrap);
+  }
+});
+
+// Questions
+const questionsEl = document.getElementById('questions');
+questionsData.forEach((q, i) => {
+  const item = document.createElement('div');
+  item.className = 'question-item';
+  item.innerHTML = `<p>${i+1}. ${q.q}</p>
+    <input class="question-input" id="q_${i}" data-keywords='${JSON.stringify(q.keywords)}' placeholder="Scrie răspunsul...">
+    <div class="correct-answer" id="qa_${i}"></div>`;
+  questionsEl.appendChild(item);
+});
+
+// Fill blanks
+const fillEl = document.getElementById('fillBlanks');
+fillData.forEach((ex, i) => {
+  const row = document.createElement('div');
+  row.style.cssText = 'display:grid;grid-template-columns:1fr auto;gap:0.5rem;align-items:center;padding:0.65rem 0;border-bottom:1px solid var(--border);';
+  row.innerHTML = `<div style="font-size:0.92rem">
+    <span style="color:var(--muted);font-weight:600;margin-right:0.4rem">${i+1}.</span>
+    ${ex.before} <input class="blank-input" id="fill_${i}" data-answer="${ex.answer}" style="width:110px"> ${ex.after}
+  </div>
+  <span style="color:var(--muted);font-size:0.8rem;font-style:italic;white-space:nowrap">${ex.hint}</span>`;
+  fillEl.appendChild(row);
+});
+
+// Matching
+const matchLeft = document.getElementById('matchLeft');
+const matchRight = document.getElementById('matchRight');
+const matchDots = document.getElementById('matchDots');
+let selectedLeft = null;
+let matchedPairs = 0;
+
+// Shuffle right side
+const rightItems = [...matchPairs.map(p => p.right)];
+rightItems.sort(() => Math.random() - 0.5);
+
+matchPairs.forEach((pair, i) => {
+  const leftItem = document.createElement('div');
+  leftItem.className = 'match-item';
+  leftItem.textContent = pair.left;
+  leftItem.dataset.index = i;
+  leftItem.dataset.answer = pair.right;
+  leftItem.addEventListener('click', () => handleLeftClick(leftItem));
+  matchLeft.appendChild(leftItem);
+
+  const dot = document.createElement('div');
+  dot.className = 'match-dot';
+  matchDots.appendChild(dot);
+});
+
+rightItems.forEach((text, i) => {
+  const rightItem = document.createElement('div');
+  rightItem.className = 'match-item';
+  rightItem.textContent = text;
+  rightItem.dataset.value = text;
+  rightItem.addEventListener('click', () => handleRightClick(rightItem));
+  matchRight.appendChild(rightItem);
+});
+
+function handleLeftClick(el) {
+  if (el.classList.contains('matched')) return;
+  document.querySelectorAll('.match-left .match-item').forEach(i => i.classList.remove('selected'));
+  el.classList.add('selected');
+  selectedLeft = el;
+}
+
+function handleRightClick(el) {
+  if (!selectedLeft) return;
+  if (el.classList.contains('matched')) return;
+
+  const correct = selectedLeft.dataset.answer === el.dataset.value;
+  if (correct) {
+    selectedLeft.classList.remove('selected');
+    selectedLeft.classList.add('matched');
+    el.classList.add('matched');
+    selectedLeft = null;
+    matchedPairs++;
+    if (matchedPairs === matchPairs.length) {
+      const fb = document.getElementById('matchFeedback');
+      fb.className = 'feedback ok show';
+      fb.textContent = '🎉 Отлично! Все фразы соединены правильно!';
+      updateProgress();
+    }
+  } else {
+    el.classList.add('wrong-flash');
+    selectedLeft.classList.add('wrong-flash');
+    setTimeout(() => {
+      el.classList.remove('wrong-flash');
+      selectedLeft && selectedLeft.classList.remove('wrong-flash');
+    }, 500);
+  }
+}
+
+// ─── CHECK FUNCTIONS ──────────────────────────────────────────────────────
+
+function checkPost() {
+  let ok = 0, total = 0;
+  postBlanks.forEach((item, i) => {
+    if (item.type !== 'blank') return;
+    total++;
+    const inp = document.getElementById(`post_${i}`);
+    const val = inp.value.trim().toLowerCase();
+    const ans = item.answer.toLowerCase();
+    if (val === ans) { inp.className = 'blank-input correct'; ok++; }
+    else { inp.className = 'blank-input wrong'; }
+  });
+  const fb = document.getElementById('postFeedback');
+  if (ok === total) {
+    fb.className = 'feedback ok show';
+    fb.textContent = `🎉 Все слова верны! (${ok}/${total})`;
+    updateProgress();
+  } else {
+    fb.className = 'feedback err show';
+    fb.textContent = `${ok} из ${total} — попробуй ещё раз! Проверь шпаргалку.`;
+  }
+}
+
+function resetPost() {
+  postBlanks.forEach((item, i) => {
+    if (item.type !== 'blank') return;
+    const inp = document.getElementById(`post_${i}`);
+    inp.value = '';
+    inp.className = 'blank-input';
+  });
+  const fb = document.getElementById('postFeedback');
+  fb.className = 'feedback';
+}
+
+function checkQuestions() {
+  let ok = 0;
+  questionsData.forEach((q, i) => {
+    const inp = document.getElementById(`q_${i}`);
+    const val = inp.value.trim().toLowerCase();
+    const hasKeyword = q.keywords.some(k => val.includes(k));
+    if (hasKeyword && val.length > 3) {
+      inp.className = 'question-input correct'; ok++;
+    } else {
+      inp.className = 'question-input wrong';
+    }
+  });
+  const fb = document.getElementById('qFeedback');
+  if (ok === questionsData.length) {
+    fb.className = 'feedback ok show';
+    fb.textContent = `🎉 Отлично! Все ответы правильные.`;
+    updateProgress();
+  } else {
+    fb.className = 'feedback err show';
+    fb.textContent = `${ok} из ${questionsData.length} — проверь ещё раз. Подсказка: посмотри на пост выше.`;
+  }
+}
+
+function resetQuestions() {
+  questionsData.forEach((q, i) => {
+    document.getElementById(`q_${i}`).value = '';
+    document.getElementById(`q_${i}`).className = 'question-input';
+  });
+  document.getElementById('qFeedback').className = 'feedback';
+}
+
+function checkFill() {
+  let ok = 0;
+  fillData.forEach((ex, i) => {
+    const inp = document.getElementById(`fill_${i}`);
+    const val = inp.value.trim().toLowerCase();
+    if (val === ex.answer.toLowerCase()) {
+      inp.className = 'blank-input correct'; ok++;
+    } else {
+      inp.className = 'blank-input wrong';
+    }
+  });
+  const fb = document.getElementById('fillFeedback');
+  if (ok === fillData.length) {
+    fb.className = 'feedback ok show';
+    fb.textContent = `🎉 Все слова верны! (${ok}/${fillData.length})`;
+    updateProgress();
+  } else {
+    fb.className = 'feedback err show';
+    fb.textContent = `${ok} из ${fillData.length} — посмотри на шпаргалку и попробуй снова.`;
+  }
+}
+
+function resetFill() {
+  fillData.forEach((ex, i) => {
+    const inp = document.getElementById(`fill_${i}`);
+    inp.value = '';
+    inp.className = 'blank-input';
+  });
+  document.getElementById('fillFeedback').className = 'feedback';
+}
+
+// ─── PROGRESS ─────────────────────────────────────────────────────────────
+function updateProgress() {
+  const total = 5;
+  let done = 0;
+  const flipped = document.querySelectorAll('.flip-card.flipped').length;
+  if (flipped >= 4) done++;
+  if (document.querySelector('#postFeedback.ok')) done++;
+  if (document.querySelector('#qFeedback.ok')) done++;
+  if (document.querySelector('#fillFeedback.ok')) done++;
+  if (matchedPairs === matchPairs.length) done++;
+  document.getElementById('progressFill').style.width = `${(done/total)*100}%`;
+}
+</script>
+</body>
+</html>
+ENDOFFILE
